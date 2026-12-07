@@ -1,6 +1,6 @@
 {
   "name": "@arenyze/the-finals",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official Arenyze SDK for THE FINALS API. Access player rankings, leaderboards, rank history, seasons, clubs, items and game statistics.",
   "main": "src/index.js",
   "type": "commonjs",

@@ -71,10 +71,21 @@ function readRateLimit(headers) {
   return Object.values(info).some((v) => v !== null) ? info : null;
 }
 
+// Browser code must use a publishable key (az_pub_…): a secret key in a page can be copied by anyone.
+const IN_BROWSER = typeof (/** @type {any} */ (globalThis)).window !== 'undefined' && typeof (/** @type {any} */ (globalThis)).document !== 'undefined';
+let warnedSecretInBrowser = false;
+/** @param {string} apiKey */
+function warnSecretInBrowser(apiKey) {
+  if (!IN_BROWSER || warnedSecretInBrowser || String(apiKey || '').startsWith('az_pub_')) return;
+  warnedSecretInBrowser = true;
+  console.warn('[arenyze] A secret API key is used in a browser: anyone can copy it from the page. Use a publishable key (az_pub_...) in client code: https://docs.arenyze.com/authentication#publishable');
+}
+
 /**
  * @param {HttpClientOptions} options
  */
 function createHttpClient(options) {
+  warnSecretInBrowser(options.apiKey);
   const BASE_URL = String(options.baseUrl || options.defaultBaseUrl).replace(/\/+$/, '');
   const timeout = options.timeout ?? 15000;
   const fetchImpl = options.fetch || globalThis.fetch;
@@ -86,7 +97,8 @@ function createHttpClient(options) {
   /** @type {Record<string, string>} */
   const baseHeaders = {
     Accept: 'application/json',
-    'User-Agent': options.userAgent,
+    // Browsers send their own User-Agent.
+    ...(IN_BROWSER ? {} : { 'User-Agent': options.userAgent }),
   };
 
   /**

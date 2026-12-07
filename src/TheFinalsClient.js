@@ -20,7 +20,7 @@ const DEFAULT_BASE_URL = 'https://public-api.arenyze.com/thefinals/api';
 
 /**
  * @typedef {Object} TheFinalsClientConfig
- * @property {string} apiKey Your Arenyze API key (Workbench → API keys).
+ * @property {string} apiKey Your Arenyze API key (Workbench → API keys): the secret key on a server, a publishable key (`az_pub_…`) in browser code.
  * @property {string} [baseUrl] Override the API host, e.g. for a staging deployment.
  * @property {number} [timeout=15000] Milliseconds before a request is aborted (0 = never).
  * @property {typeof fetch} [fetch] Custom fetch implementation (defaults to the global one).

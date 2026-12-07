@@ -198,6 +198,19 @@ Image paths in responses are relative to `https://thefinals.arenyze.com`.
 | `population.getPlayerCount()` | `/player-count` | Live players, the cross-platform estimate, today's peak, the weekly pattern. |
 | `population.getLivePlayerCount()` | `/player-count/now` | Just the live number. |
 
+## In the browser
+
+A secret key must stay on your server. In code that runs in a browser or an app, use a **publishable key** (`az_pub_…`), created in the [Workbench](https://workbench.arenyze.com) → API keys. It works only from the sites you list, only on read-only endpoints, with a per-visitor limit, so it can stay in your page.
+
+```js
+import { TheFinalsClient } from '@arenyze/the-finals';
+
+const finals = new TheFinalsClient({ apiKey: 'az_pub_...' });
+const player = await finals.players.getProfile('Balise#2431');
+```
+
+The client warns in the console when it finds a secret key in a browser. See [publishable keys](https://docs.arenyze.com/authentication#publishable).
+
 ## Errors
 
 Every failed call rejects with an `ArenyzeApiError`. Invalid arguments reject with a `TypeError` before any request is sent.
